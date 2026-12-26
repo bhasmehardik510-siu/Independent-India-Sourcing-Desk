@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0F172A;
+  --slate: #334155;
+  --muted-slate: #475569;
+  --warm-white: #FAF9F6;
+  --surface: #FFFFFF;
+  --teal: #0F766E;
+  --teal-hover: #115E59;
+  --border-soft: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --error: #DC2626;
+
+  --color-navy: var(--navy);
+  --color-slate: var(--slate);
+  --color-muted-slate: var(--muted-slate);
+  --color-warm-white: var(--warm-white);
+  --color-surface: var(--surface);
+  --color-teal: var(--teal);
+  --color-teal-hover: var(--teal-hover);
+  --color-border: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+  --color-error: var(--error);
+
+  --background: var(--warm-white);
+  --foreground: var(--navy);
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-slate: var(--slate);
+  --color-muted-slate: var(--muted-slate);
+  --color-warm-white: var(--warm-white);
+  --color-surface: var(--surface);
+  --color-teal: var(--teal);
+  --color-teal-hover: var(--teal-hover);
+  --color-border: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+  --color-error: var(--error);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
