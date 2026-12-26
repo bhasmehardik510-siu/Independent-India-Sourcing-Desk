@@ -200,6 +200,9 @@ function createDefaultSendMail(
       host: env.SMTP_HOST,
       port,
       secure,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
       auth: {
         user: env.SMTP_USER,
         pass: env.SMTP_PASS,

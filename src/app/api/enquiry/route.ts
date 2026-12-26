@@ -32,10 +32,12 @@ function isSpamSubmission(body: Record<string, unknown>, now: number): boolean {
 
   if (
     typeof body.formLoadedAt === "number" &&
-    Number.isFinite(body.formLoadedAt) &&
-    now - body.formLoadedAt < MIN_FORM_DWELL_MS
+    Number.isFinite(body.formLoadedAt)
   ) {
-    return true;
+    const dwellMs = now - body.formLoadedAt;
+    if (dwellMs >= 0 && dwellMs < MIN_FORM_DWELL_MS) {
+      return true;
+    }
   }
 
   return false;

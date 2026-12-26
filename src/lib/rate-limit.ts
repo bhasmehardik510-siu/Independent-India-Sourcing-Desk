@@ -1,6 +1,6 @@
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
-const MAX_TRACKED_IPS = 10_000;
+export const MAX_TRACKED_IPS = 10_000;
 
 const requestLogByIp = new Map<string, number[]>();
 
@@ -30,6 +30,12 @@ export function checkRateLimit(
 
   if (requestLogByIp.size >= MAX_TRACKED_IPS) {
     pruneExpiredEntries(cutoff);
+    if (!requestLogByIp.has(normalizedIp) && requestLogByIp.size >= MAX_TRACKED_IPS) {
+      const oldestKey = requestLogByIp.keys().next().value;
+      if (oldestKey !== undefined) {
+        requestLogByIp.delete(oldestKey);
+      }
+    }
   }
 
   const existing = requestLogByIp.get(normalizedIp) ?? [];
@@ -61,4 +67,8 @@ export function checkRateLimit(
 
 export function resetRateLimitStore(): void {
   requestLogByIp.clear();
+}
+
+export function getRateLimitStoreSize(): number {
+  return requestLogByIp.size;
 }

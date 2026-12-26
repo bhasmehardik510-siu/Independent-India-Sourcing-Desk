@@ -9,7 +9,12 @@ import {
   DELIVERY_TERM_OPTIONS,
   ASSISTANCE_TYPE_OPTIONS,
 } from "@/lib/enquiry-schema";
-import { checkRateLimit, resetRateLimitStore } from "@/lib/rate-limit";
+import {
+  checkRateLimit,
+  resetRateLimitStore,
+  MAX_TRACKED_IPS,
+  getRateLimitStoreSize,
+} from "@/lib/rate-limit";
 import { processEnquiry, type EnquiryRecord } from "@/lib/enquiry-service";
 import { POST } from "@/app/api/enquiry/route";
 import { getActiveIndustries } from "@/config/industries";
@@ -174,6 +179,31 @@ describe("Sliding Window Rate Limiter (src/lib/rate-limit.ts)", () => {
     // After 15 minutes (900,000 ms), window slides and allows again
     const afterWindow = checkRateLimit("198.51.100.10", baseTime + 900_000);
     expect(afterWindow.allowed).toBe(true);
+  });
+
+  it("evicts the oldest IP entry when active IPs exceed MAX_TRACKED_IPS", () => {
+    const baseTime = 1_700_000_000_000;
+
+    // Exhaust the oldest IP's 5-request quota first
+    for (let j = 0; j < 5; j += 1) {
+      checkRateLimit("198.51.0.0", baseTime);
+    }
+    expect(checkRateLimit("198.51.0.0", baseTime).allowed).toBe(false);
+
+    // Fill remaining slots up to MAX_TRACKED_IPS with distinct active IPs
+    for (let i = 1; i < MAX_TRACKED_IPS; i += 1) {
+      checkRateLimit(`198.51.${Math.floor(i / 256)}.${i % 256}`, baseTime + 100);
+    }
+    expect(getRateLimitStoreSize()).toBe(MAX_TRACKED_IPS);
+
+    // Adding one more distinct active IP evicts the oldest IP ("198.51.0.0")
+    checkRateLimit("203.0.113.250", baseTime + 200);
+    expect(getRateLimitStoreSize()).toBe(MAX_TRACKED_IPS);
+
+    // Oldest IP was evicted so it starts fresh instead of staying blocked
+    const reAdmitted = checkRateLimit("198.51.0.0", baseTime + 300);
+    expect(reAdmitted.allowed).toBe(true);
+    expect(reAdmitted.remaining).toBe(4);
   });
 });
 
@@ -412,9 +442,11 @@ describe("POST /api/enquiry Route Handler (src/app/api/enquiry/route.ts)", () =>
     vi.spyOn(fs, "mkdir").mockResolvedValue(undefined);
     vi.spyOn(fs, "appendFile").mockResolvedValue(undefined);
     const sendMailMock = vi.fn().mockResolvedValue({ messageId: "msg-123" });
-    vi.spyOn(nodemailer, "createTransport").mockReturnValue({
-      sendMail: sendMailMock,
-    } as unknown as ReturnType<typeof nodemailer.createTransport>);
+    const createTransportSpy = vi
+      .spyOn(nodemailer, "createTransport")
+      .mockReturnValue({
+        sendMail: sendMailMock,
+      } as unknown as ReturnType<typeof nodemailer.createTransport>);
 
     vi.stubEnv("SMTP_HOST", "smtp.example.com");
     vi.stubEnv("SMTP_PORT", "587");
@@ -432,6 +464,41 @@ describe("POST /api/enquiry Route Handler (src/app/api/enquiry/route.ts)", () =>
       referenceId: expect.stringMatching(/^ENQ-\d{8}-[A-Z0-9]{4}$/),
       acknowledgedWithin: "2 working days",
     });
+    expect(createTransportSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 15_000,
+      })
+    );
+    expect(sendMailMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("allows clock-ahead formLoadedAt timestamps without false SPAM_DETECTED rejections", async () => {
+    vi.spyOn(fs, "mkdir").mockResolvedValue(undefined);
+    vi.spyOn(fs, "appendFile").mockResolvedValue(undefined);
+    const sendMailMock = vi.fn().mockResolvedValue({ messageId: "msg-456" });
+    vi.spyOn(nodemailer, "createTransport").mockReturnValue({
+      sendMail: sendMailMock,
+    } as unknown as ReturnType<typeof nodemailer.createTransport>);
+
+    vi.stubEnv("SMTP_HOST", "smtp.example.com");
+    vi.stubEnv("SMTP_PORT", "587");
+    vi.stubEnv("SMTP_USER", "user@example.com");
+    vi.stubEnv("SMTP_PASS", "secret");
+    vi.stubEnv("ENQUIRY_TO_EMAIL", "desk@example.com");
+
+    const response = await POST(
+      buildRequest(
+        createValidNationalPayload({
+          formLoadedAt: Date.now() + 60_000,
+        })
+      )
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.ok).toBe(true);
     expect(sendMailMock).toHaveBeenCalledTimes(1);
   });
 });
