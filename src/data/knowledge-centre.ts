@@ -475,9 +475,9 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         url: "https://www.iso.org/iso-9001-quality-management.html",
       },
       {
-        label: "ISO 2859-1 — Sampling Procedures for Inspection by Attributes",
+        label: "ISO Standards Catalogue — ISO 2859 Series (Sampling Procedures for Inspection by Attributes)",
         publisher: "International Organization for Standardization (ISO)",
-        url: "https://www.iso.org/standard/1194.html",
+        url: "https://www.iso.org/standards.html",
       },
     ],
   },
