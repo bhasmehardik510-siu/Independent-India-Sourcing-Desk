@@ -1,7 +1,5 @@
 import { generateComparisonPdf } from "@/lib/report-export";
 
-export const dynamic = "force-dynamic";
-
 export async function GET(): Promise<Response> {
   const pdfBytes = await generateComparisonPdf();
 
