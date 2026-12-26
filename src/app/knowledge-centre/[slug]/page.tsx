@@ -20,6 +20,8 @@ interface KnowledgeArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return knowledgeArticles.map((article) => ({ slug: article.slug }));
 }

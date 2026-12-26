@@ -16,6 +16,7 @@ vi.mock("next/navigation", () => ({
 import AboutPage, { metadata as aboutMetadata } from "@/app/about/page";
 import FaqsPage, { metadata as faqsMetadata } from "@/app/faqs/page";
 import KnowledgeArticlePage, {
+  dynamicParams as articleDynamicParams,
   generateMetadata as generateArticleMetadata,
   generateStaticParams as generateArticleStaticParams,
 } from "@/app/knowledge-centre/[slug]/page";
@@ -68,7 +69,8 @@ describe("Route guards and dynamic params", () => {
     expect(mockNotFound).toHaveBeenCalledTimes(1);
   });
 
-  it("generates static params for all 12 knowledge centre articles", () => {
+  it("generates static params for all 12 knowledge centre articles with dynamicParams disabled", () => {
+    expect(articleDynamicParams).toBe(false);
     const params = generateArticleStaticParams();
     expect(params).toHaveLength(12);
     expect(params).toEqual(
