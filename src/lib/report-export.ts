@@ -363,7 +363,44 @@ export async function generateComparisonPdf(): Promise<Uint8Array> {
   cursorY -= 14;
 
   // Metadata Box
-  const metaBoxHeight = 38;
+  const metaCols = [
+    {
+      label: "Document ID",
+      value: report.docId,
+      x: MARGIN_X + 10,
+      maxWidth: 140,
+      font: mono,
+    },
+    {
+      label: "Date",
+      value: report.date,
+      x: MARGIN_X + 160,
+      maxWidth: 175,
+      font: regular,
+    },
+    {
+      label: "Version",
+      value: report.version,
+      x: MARGIN_X + 345,
+      maxWidth: 165,
+      font: regular,
+    },
+    {
+      label: "Prepared By",
+      value: report.preparedBy,
+      x: MARGIN_X + 520,
+      maxWidth: CONTENT_WIDTH - 530,
+      font: regular,
+    },
+  ].map((col) => ({
+    ...col,
+    lines: wrapText(col.value, col.font, 8.5, col.maxWidth),
+  }));
+
+  const maxMetaLines = Math.max(...metaCols.map((col) => col.lines.length));
+  const metaLineHeight = 10.5;
+  const metaBoxHeight = 38 + Math.max(0, maxMetaLines - 1) * metaLineHeight;
+
   page.drawRectangle({
     x: MARGIN_X,
     y: cursorY - metaBoxHeight,
@@ -374,12 +411,6 @@ export async function generateComparisonPdf(): Promise<Uint8Array> {
     borderWidth: 0.75,
   });
 
-  const metaCols = [
-    { label: "Document ID", value: report.docId, x: MARGIN_X + 10 },
-    { label: "Date", value: report.date, x: MARGIN_X + 160 },
-    { label: "Version", value: report.version, x: MARGIN_X + 345 },
-    { label: "Prepared By", value: report.preparedBy, x: MARGIN_X + 520 },
-  ];
   for (const col of metaCols) {
     page.drawText(toPdfSafeText(col.label.toUpperCase()), {
       x: col.x,
@@ -388,12 +419,14 @@ export async function generateComparisonPdf(): Promise<Uint8Array> {
       font: bold,
       color: COLORS.muted,
     });
-    page.drawText(toPdfSafeText(col.value), {
-      x: col.x,
-      y: cursorY - 27,
-      size: 8.5,
-      font: col.label === "Document ID" ? mono : regular,
-      color: COLORS.ink,
+    col.lines.forEach((line, lineIndex) => {
+      page.drawText(line, {
+        x: col.x,
+        y: cursorY - 27 - lineIndex * metaLineHeight,
+        size: 8.5,
+        font: col.font,
+        color: COLORS.ink,
+      });
     });
   }
   cursorY -= metaBoxHeight + 12;

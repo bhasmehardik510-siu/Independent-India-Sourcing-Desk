@@ -11,7 +11,6 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { DataTableWrapper } from "@/components/ui/DataTableWrapper";
-import { siteConfig } from "@/config/site";
 import { sampleReportsLibrary } from "@/data/sample-reports";
 
 export function SampleReportLibrary() {
@@ -23,7 +22,7 @@ export function SampleReportLibrary() {
     sampleReportsLibrary.find((report) => report.id === selectedId) ??
     sampleReportsLibrary[0];
 
-  const preparedByDisplay = `${siteConfig.brandName} — ${siteConfig.location}`;
+  const preparedByDisplay = activeReport.preparedBy;
 
   return (
     <div className="space-y-6">

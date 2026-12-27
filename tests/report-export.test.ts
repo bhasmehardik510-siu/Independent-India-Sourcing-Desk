@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import zlib from "node:zlib";
 import { PDFDocument, PDFName, PDFRawStream, StandardFonts } from "pdf-lib";
 import {
@@ -72,6 +72,11 @@ function extractPageTextStream(pdfDoc: PDFDocument, pageIndex: number): string {
   }
   return chunks.join("\n");
 }
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
 
 describe("toPdfSafeText", () => {
   it("normalizes Rupee, arrows, bullets, comparisons, and strips non-WinAnsi characters", async () => {
@@ -151,6 +156,30 @@ describe("generateComparisonCsv", () => {
     expect(csv).toContain("Supplier B");
     expect(csv).toContain("Supplier C");
   });
+
+  it("reflects NEXT_PUBLIC_BRAND_NAME override in Prepared By instead of falling back to default brand", async () => {
+    vi.stubEnv("NEXT_PUBLIC_BRAND_NAME", "Custom Test Desk");
+    vi.resetModules();
+
+    try {
+      const { generateComparisonCsv: generateOverriddenCsv } = await import(
+        "@/lib/report-export"
+      );
+      const csv = generateOverriddenCsv();
+      const lines = csv.split(/\r?\n/).filter((line) => line.length > 0);
+      const metaRow = parseCsvLine(lines[1]);
+      const preparedByIndex = metaRow.indexOf("Prepared By");
+
+      expect(preparedByIndex).toBeGreaterThan(-1);
+      expect(metaRow[preparedByIndex + 1]).toContain("Custom Test Desk");
+      expect(metaRow[preparedByIndex + 1]).not.toContain(
+        "Independent India Sourcing Desk"
+      );
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
 });
 
 describe("generateComparisonPdf", () => {
@@ -187,6 +216,29 @@ describe("generateComparisonPdf", () => {
     expect(allStreams).toContain("Supplier A");
     expect(allStreams).toContain("Supplier B");
     expect(allStreams).toContain("Supplier C");
+  });
+
+  it("wraps long NEXT_PUBLIC_BRAND_NAME values inside the Prepared By metadata column", async () => {
+    vi.stubEnv(
+      "NEXT_PUBLIC_BRAND_NAME",
+      "Custom Very Long Industrial Sourcing and Procurement Advisory Desk"
+    );
+    vi.resetModules();
+
+    try {
+      const { generateComparisonPdf: generateOverriddenPdf } = await import(
+        "@/lib/report-export"
+      );
+      const bytes = await generateOverriddenPdf();
+      const pdfDoc = await PDFDocument.load(bytes);
+      const firstPageText = extractPageTextStream(pdfDoc, 0);
+
+      expect(firstPageText).toContain("Custom Very Long Industrial Sourcing");
+      expect(firstPageText).toContain("Nagpur, Maharashtra, India");
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   });
 });
 

@@ -1,7 +1,10 @@
+import { siteConfig } from "@/config/site";
 import type { VerificationStatusLabel } from "@/data/verification";
 
 export const SAMPLE_WATERMARK =
   "ILLUSTRATIVE SAMPLE — FICTIONAL SUPPLIER DATA — NOT AN ACTUAL COMMERCIAL QUOTATION";
+
+const DEFAULT_PREPARED_BY = `${siteConfig.brandName} — ${siteConfig.location}`;
 
 export interface SupplierComparisonRow {
   supplierLabel: "Supplier A" | "Supplier B" | "Supplier C";
@@ -112,7 +115,7 @@ export const sampleReportsLibrary: SampleReportDocument[] = [
     title: "Supplier Comparison Report",
     date: "18 Oct 2026 (Illustrative)",
     version: "v1.2 (Illustrative Sample)",
-    preparedBy: "Independent India Sourcing Desk — Nagpur",
+    preparedBy: DEFAULT_PREPARED_BY,
     scope:
       "Normalised side-by-side commercial and verification comparison across three fictional Indian Printing & Packaging converters quoted for Custom Printed 3-Ply Corrugated E-Flute Mono Cartons (300 GSM Duplex + Kraft).",
     evidence: [
@@ -196,7 +199,7 @@ export const sampleReportsLibrary: SampleReportDocument[] = [
     title: "Supplier Qualification Report",
     date: "14 Oct 2026 (Illustrative)",
     version: "v1.0 (Illustrative Sample)",
-    preparedBy: "Independent India Sourcing Desk — Nagpur",
+    preparedBy: DEFAULT_PREPARED_BY,
     scope:
       "Pre-RFQ operational and documentary qualification profile of Fictional Converter 'Supplier A' (MIDC Hingna Industrial Area, Nagpur) for 3-Ply Corrugated Mono-Carton manufacturing.",
     evidence: [
@@ -269,7 +272,7 @@ export const sampleReportsLibrary: SampleReportDocument[] = [
     title: "Quotation Comparison Matrix",
     date: "19 Oct 2026 (Illustrative)",
     version: "v1.1 (Illustrative Sample)",
-    preparedBy: "Independent India Sourcing Desk — Nagpur",
+    preparedBy: DEFAULT_PREPARED_BY,
     scope:
       "Line-item commercial normalisation of quotes from Supplier A, Supplier B, and Supplier C across Domestic INR (Ex-Works) and Export Reference (FOB Nhava Sheva) assumptions.",
     evidence: [
@@ -324,7 +327,7 @@ export const sampleReportsLibrary: SampleReportDocument[] = [
     title: "Sample Approval Register",
     date: "22 Oct 2026 (Illustrative)",
     version: "v2.0 (Illustrative Sample)",
-    preparedBy: "Independent India Sourcing Desk — Nagpur",
+    preparedBy: DEFAULT_PREPARED_BY,
     scope:
       "Version-controlled tracking register for physical pre-production mono-carton samples submitted by Supplier C (Sample v1 and Sample v2) prior to bulk order sign-off.",
     evidence: [
@@ -396,7 +399,7 @@ export const sampleReportsLibrary: SampleReportDocument[] = [
     title: "Factory Visit Observation Report",
     date: "14 Oct 2026 (Illustrative)",
     version: "v1.0 (Illustrative Sample)",
-    preparedBy: "Independent India Sourcing Desk — Nagpur",
+    preparedBy: DEFAULT_PREPARED_BY,
     scope:
       "Announced half-day on-site facility observation visit at Fictional Converter 'Supplier A' (Unit II, MIDC Hingna, Nagpur) conducted to verify physical operations, press equipment, and storage conditions.",
     evidence: [
@@ -463,7 +466,7 @@ export const sampleReportsLibrary: SampleReportDocument[] = [
     title: "Production Progress Report",
     date: "04 Nov 2026 (Illustrative)",
     version: "v1.3 (Illustrative Sample)",
-    preparedBy: "Independent India Sourcing Desk — Nagpur",
+    preparedBy: DEFAULT_PREPARED_BY,
     scope:
       "Post-PO milestone tracking for Buyer Purchase Order #PO-ILLUS-2026-09 (5,000 Custom 3-Ply E-Flute Mono Cartons) placed directly between Buyer and Fictional Manufacturer 'Supplier A'.",
     evidence: [

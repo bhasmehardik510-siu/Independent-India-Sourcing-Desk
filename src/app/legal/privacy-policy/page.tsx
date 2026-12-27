@@ -117,7 +117,7 @@ export default function PrivacyPolicyPage() {
             <p className="mt-3 text-sm leading-relaxed text-slate sm:text-[15px]">
               We apply strict <strong>purpose limitation</strong>: enquiry data
               is used solely to review sourcing feasibility, acknowledge your
-              brief ({siteConfig.responseCommitment.toLowerCase()}), prepare a
+              brief ({siteConfig.responseCommitment.replace(/\.$/, "").toLowerCase()}), prepare a
               scoped quotation, communicate about an active or requested
               engagement, and maintain essential operational records or comply
               with lawful obligations.
