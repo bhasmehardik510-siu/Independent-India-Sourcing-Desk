@@ -1,25 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Activity,
   ArrowRight,
-  Ban,
-  Building,
   ChevronDown,
-  ClipboardCheck,
-  Clock,
-  Factory,
-  FileSearch,
-  FileSpreadsheet,
-  FileText,
   Lock,
-  MapPin,
-  PackageCheck,
   Scale,
-  Search,
   ShieldAlert,
-  ShieldCheck,
-  UserCheck,
 } from "lucide-react";
 import { AudiencePathways } from "@/components/home/AudiencePathways";
 import { IndependenceComparison } from "@/components/home/IndependenceComparison";
@@ -39,70 +25,57 @@ import {
 } from "@/data/verification";
 import { workflowStages } from "@/data/workflow";
 
-const coreFunctions = [
+const coreLaunchServices = [
   {
     index: "01",
-    tier: "Core Focus",
     title: "Supplier identification",
     detail:
       "Structured desk research and outreach across Indian manufacturing clusters to surface direct factories.",
-    icon: Search,
   },
   {
     index: "02",
-    tier: "Core Focus",
     title: "Supplier screening",
     detail:
       "Public registration checks (such as GSTIN or MCA listings), MOQ fit, and initial responsiveness review.",
-    icon: FileSearch,
-  },
-  {
-    index: "03",
-    tier: "Extended",
-    title: "Manufacturer qualification",
-    detail:
-      "Documentary review of stated equipment, capacity, quality records, and explicit unassessed gaps.",
-    icon: UserCheck,
   },
   {
     index: "04",
-    tier: "Core Focus",
     title: "RFQ coordination",
     detail:
       "Uniform RFQ packs and a single clarification log so shortlisted bidders quote identical specs.",
-    icon: FileText,
   },
   {
     index: "05",
-    tier: "Core Focus",
     title: "Quotation comparisons",
     detail:
       "Normalized comparisons exposing unit prices, tooling setup, exclusions, GST, and Incoterm gaps.",
-    icon: FileSpreadsheet,
+  },
+];
+
+const extendedServices = [
+  {
+    index: "03",
+    title: "Manufacturer qualification",
+    detail:
+      "Documentary review of stated equipment, capacity, quality records, and explicit unassessed gaps.",
   },
   {
     index: "06",
-    tier: "Extended",
     title: "Factory assessments",
     detail:
       "Checklist-based on-site facility observations distinguishing visible facts from unverified claims.",
-    icon: Factory,
   },
   {
     index: "07",
-    tier: "Extended",
     title: "Sample coordination",
     detail:
       "Version-controlled sample tracking, dispatch references, and consolidated buyer revision logs.",
-    icon: PackageCheck,
   },
   {
     index: "08",
-    tier: "Extended",
     title: "Production follow-up",
     detail:
       "Post-PO milestone tracking, progress evidence logs, and specification change documentation.",
-    icon: Activity,
   },
 ];
 
@@ -150,18 +123,12 @@ const curatedHomeFaqIds = [
   "if-no-suitable-supplier-found",
 ];
 
-const heroSteps = [
-  { step: "01", label: "Find & check Indian factories" },
-  { step: "02", label: "Compare normalized quotes" },
-  { step: "03", label: "You contract & pay direct" },
-];
-
 const currentStageFacts = [
   {
     label: "Operating Stage",
     title: "Founder-Led, Early-Stage Desk",
     detail:
-      "An independent early-stage sourcing operation without fabricated branch offices, inflated supplier counts, or invented case studies.",
+      "An independent early-stage sole proprietorship without fabricated branch offices, inflated supplier counts, or invented case studies.",
   },
   {
     label: "Base Location",
@@ -198,12 +165,11 @@ export default function HomePage() {
         aria-label="Hero"
         className="border-b border-border bg-warm-white"
       >
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="animate-hero-enter lg:col-span-6">
-              <p className="mb-4 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-teal">
-                <span className="h-px w-5 bg-teal" aria-hidden="true" />
-                <span>India Sourcing &amp; Procurement · Nagpur</span>
+              <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.12em] text-teal">
+                Nagpur, Maharashtra · Independent Buyer-Side Sourcing
               </p>
 
               <h1 className="font-heading text-3xl font-semibold leading-[1.12] tracking-tight text-navy sm:text-4xl lg:text-[2.75rem]">
@@ -211,31 +177,16 @@ export default function HomePage() {
                 Decisions.
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
                 We help Indian and international businesses discover, evaluate
                 and coordinate suitable manufacturers and suppliers across
                 India.
               </p>
 
-              <ul
-                aria-label="Primary sourcing focus"
-                className="mt-5 flex flex-wrap gap-2"
-              >
-                <li className="rounded-sm border border-border-strong bg-surface px-3 py-1 font-mono text-[11px] font-medium text-navy">
-                  Printing &amp; Packaging
-                </li>
-                <li className="rounded-sm border border-border-strong bg-surface px-3 py-1 font-mono text-[11px] font-medium text-navy">
-                  Food &amp; Agriculture
-                </li>
-                <li className="rounded-sm border border-teal/40 bg-teal/5 px-3 py-1 font-mono text-[11px] font-medium text-teal-hover">
-                  Direct Factory Buying · No Middleman Mark-Ups
-                </li>
-              </ul>
-
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/contact"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-teal px-6 py-3 text-sm font-medium text-white transition-all duration-150 hover:bg-teal-hover"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-teal px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-teal-hover"
                 >
                   <span>Submit a Sourcing Brief</span>
                   <ArrowRight
@@ -250,94 +201,35 @@ export default function HomePage() {
                   Explore Our Process
                 </Link>
               </div>
+
+              <p className="mt-7 border-t border-border pt-4 text-xs leading-relaxed text-muted-slate">
+                Buyer-side only · Serving Indian (INR) &amp; international
+                buyers · 2 working days acknowledgement
+              </p>
             </div>
 
-            <aside
-              aria-label="Sourcing operations overview"
-              className="animate-hero-enter-delay overflow-hidden rounded-sm border border-border-strong bg-surface shadow-sm lg:col-span-6"
-            >
-              <div className="relative border-b border-border">
-                <Image
-                  src="/images/hero-manufacturing.jpg"
-                  alt="Indian packaging manufacturing inspection table with corrugated cartons, die-cut board sheets, digital calipers, and technical specification checklist"
-                  width={1280}
-                  height={720}
-                  priority
-                  className="aspect-[16/10] w-full object-cover"
-                />
-                <div className="bg-navy px-4 py-2.5 text-warm-white sm:px-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-300">
-                    Buyer-Side Factory Discovery, Checks &amp; Quote Comparison
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                {heroSteps.map((item) => (
-                  <div key={item.step} className="p-4">
-                    <p className="font-mono text-[11px] font-semibold text-teal">
-                      {item.step}
-                    </p>
-                    <p className="mt-1 text-xs font-medium leading-snug text-navy">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
-
-          <div className="mt-10 border-t border-border pt-6">
-            <ul className="grid grid-cols-1 gap-4 text-xs text-slate sm:grid-cols-2 lg:grid-cols-4">
-              <li className="flex items-start gap-2.5">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-teal"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong className="font-semibold text-navy">
-                    Nagpur, Maharashtra
-                  </strong>{" "}
-                  operating base
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Scale
-                  className="mt-0.5 h-4 w-4 shrink-0 text-teal"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong className="font-semibold text-navy">
-                    Buyer-side only
-                  </strong>{" "}
-                  procurement representation
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Building
-                  className="mt-0.5 h-4 w-4 shrink-0 text-teal"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong className="font-semibold text-navy">
-                    Domestic &amp; Global
-                  </strong>{" "}
-                  Indian (INR) &amp; overseas buyers
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock
-                  className="mt-0.5 h-4 w-4 shrink-0 text-teal"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong className="font-semibold text-navy">
-                    Response commitment:
-                  </strong>{" "}
-                  2 working days acknowledgement
-                </span>
-              </li>
-            </ul>
+            <figure className="animate-hero-enter-delay overflow-hidden rounded-sm border border-border-strong bg-surface lg:col-span-6">
+              <Image
+                src="/images/hero-manufacturing.jpg"
+                alt="Indian packaging manufacturing inspection table with corrugated cartons, die-cut board sheets, digital calipers, and technical specification checklist"
+                width={1280}
+                height={720}
+                priority
+                className="aspect-[16/10] w-full object-cover"
+              />
+              <figcaption className="border-t border-border bg-navy px-5 py-3 text-xs leading-relaxed text-slate-200">
+                Direct factory search, structured verification checks, and
+                apples-to-apples quote comparison across{" "}
+                <strong className="font-medium text-white">
+                  Printing &amp; Packaging
+                </strong>{" "}
+                and{" "}
+                <strong className="font-medium text-white">
+                  Food &amp; Agriculture
+                </strong>
+                .
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -356,7 +248,7 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Core Capabilities"
               title="What We Do"
-              description="We lead with focused supplier search, identity & capability checks, and normalized quote comparison—with downstream sample, factory visit, and external inspection coordination arranged separately when required."
+              description="We lead with focused supplier search, identity checks, and normalized quote comparison—with downstream qualification, visits, and external inspection arranged when required."
             />
             <Link
               href="/services"
@@ -370,37 +262,56 @@ export default function HomePage() {
           </div>
 
           <MotionReveal delayMs={40}>
-            <div className="mt-10 grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-4">
-              {coreFunctions.map((fn) => {
-                const Icon = fn.icon;
-                return (
-                  <div
-                    key={fn.index}
-                    className="flex flex-col bg-surface p-5 transition-colors duration-150 hover:bg-warm-white/60 sm:p-6"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-medium text-muted-slate">
-                        {fn.index} · {fn.tier}
-                      </span>
-                      <Icon
-                        className="h-4 w-4 text-teal"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
+            <div className="mt-10 grid grid-cols-1 divide-y divide-border border-y border-border-strong bg-surface lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+              <div className="p-6 sm:p-8">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-hover">
+                  Core Launch Focus
+                </p>
+                <dl className="mt-4 divide-y divide-border">
+                  {coreLaunchServices.map((fn) => (
+                    <div key={fn.index} className="py-4 first:pt-0 last:pb-0">
+                      <dt className="flex items-baseline gap-3">
+                        <span className="font-mono text-xs font-medium text-teal">
+                          {fn.index}
+                        </span>
+                        <h3 className="font-heading text-base font-semibold text-navy">
+                          {fn.title}
+                        </h3>
+                      </dt>
+                      <dd className="mt-1.5 pl-7 text-xs leading-relaxed text-slate sm:text-[13px]">
+                        {fn.detail}
+                      </dd>
                     </div>
-                    <h3 className="mt-4 font-heading text-base font-semibold text-navy">
-                      {fn.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate sm:text-[13px]">
-                      {fn.detail}
-                    </p>
-                  </div>
-                );
-              })}
+                  ))}
+                </dl>
+              </div>
+
+              <div className="bg-warm-white/40 p-6 sm:p-8">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-slate">
+                  Extended Coordination (Scoped When Required)
+                </p>
+                <dl className="mt-4 divide-y divide-border">
+                  {extendedServices.map((fn) => (
+                    <div key={fn.index} className="py-4 first:pt-0 last:pb-0">
+                      <dt className="flex items-baseline gap-3">
+                        <span className="font-mono text-xs font-medium text-muted-slate">
+                          {fn.index}
+                        </span>
+                        <h3 className="font-heading text-base font-semibold text-navy">
+                          {fn.title}
+                        </h3>
+                      </dt>
+                      <dd className="mt-1.5 pl-7 text-xs leading-relaxed text-slate sm:text-[13px]">
+                        {fn.detail}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </MotionReveal>
 
-          <p className="mt-3 text-xs text-muted-slate">
+          <p className="mt-4 text-xs text-muted-slate">
             Additional modules in the{" "}
             <Link
               href="/services"
@@ -416,7 +327,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
               <div>
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-teal">
-                  Co-Active Initial Focus Categories
+                  Initial Focus Categories
                 </p>
                 <h3 className="mt-1 font-heading text-xl font-semibold text-navy sm:text-2xl">
                   Two Qualified Launch Sectors
@@ -430,8 +341,12 @@ export default function HomePage() {
 
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
               {activeIndustries.map((category, idx) => (
-                <MotionReveal key={category.id} delayMs={idx * 80} className="flex">
-                  <article className="card-interactive flex w-full flex-col overflow-hidden rounded-sm border border-border-strong bg-surface">
+                <MotionReveal
+                  key={category.id}
+                  delayMs={idx * 80}
+                  className="flex"
+                >
+                  <article className="flex w-full flex-col overflow-hidden rounded-sm border border-border-strong bg-surface">
                     {category.image && (
                       <div className="border-b border-border bg-warm-white">
                         <Image
@@ -448,7 +363,7 @@ export default function HomePage() {
                         <h4 className="font-heading text-lg font-semibold text-navy">
                           {category.name}
                         </h4>
-                        <span className="shrink-0 rounded-sm border border-teal/40 bg-teal/5 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-teal-hover">
+                        <span className="shrink-0 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-teal-hover">
                           Co-Active
                         </span>
                       </div>
@@ -477,7 +392,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <p className="mt-5 rounded-sm border border-border bg-surface px-4 py-3 text-xs leading-relaxed text-muted-slate">
+            <p className="mt-5 text-xs leading-relaxed text-muted-slate">
               <strong className="font-medium text-navy">
                 Expansion discipline:
               </strong>{" "}
@@ -514,41 +429,26 @@ export default function HomePage() {
           </div>
 
           <MotionReveal delayMs={60}>
-            <ol className="mt-10 grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="mt-10 divide-y divide-border border-y border-border-strong bg-surface">
               {workflowStages.map((stage) => (
                 <li
                   key={stage.id}
-                  className="flex flex-col gap-4 bg-warm-white p-5 transition-colors duration-150 hover:bg-surface"
+                  className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-2"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-teal">
-                        {String(stage.stageNumber).padStart(2, "0")}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-slate">
-                        Stage {stage.stageNumber}/10
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 font-heading text-sm font-semibold leading-snug text-navy">
+                  <div className="flex items-baseline gap-3 sm:col-span-5">
+                    <span className="font-mono text-xs font-semibold text-teal">
+                      {String(stage.stageNumber).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-heading text-sm font-semibold text-navy sm:text-[15px]">
                       {stage.title}
                     </h3>
                   </div>
-
-                  <div className="mt-auto border-t border-border pt-3">
-                    <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-slate">
-                      <ShieldCheck
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <strong className="font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-teal-hover">
-                          Gate:{" "}
-                        </strong>
-                        {stage.approvalGate}
-                      </span>
-                    </p>
-                  </div>
+                  <p className="pl-7 text-xs leading-relaxed text-slate sm:col-span-7 sm:pl-0 sm:text-[13px]">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-teal-hover">
+                      Approval Gate:{" "}
+                    </span>
+                    {stage.approvalGate}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -580,53 +480,53 @@ export default function HomePage() {
 
           <MotionReveal delayMs={60}>
             <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
-              <ol className="divide-y divide-border overflow-hidden rounded-sm border border-border-strong bg-surface">
-                {verificationStatuses.map((status, idx) => (
-                  <li key={status.id} className="px-4 py-3.5 sm:px-5">
-                    <div className="flex items-start gap-3">
-                      <span className="mt-0.5 font-mono text-[11px] font-medium text-muted-slate">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-mono text-xs font-semibold text-navy">
-                          {status.label}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-slate">
-                          {status.whatItChecks}
-                        </p>
+              <div className="space-y-6 lg:col-span-6">
+                <ol className="divide-y divide-border border-y border-border-strong bg-surface">
+                  {verificationStatuses.map((status, idx) => (
+                    <li key={status.id} className="px-4 py-3.5 sm:px-5">
+                      <div className="flex items-start gap-3">
+                        <span className="mt-0.5 font-mono text-[11px] font-medium text-muted-slate">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-mono text-xs font-semibold text-navy">
+                            {status.label}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-slate">
+                            {status.whatItChecks}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              <aside
-                aria-label="Key non-conflation rule"
-                className="rounded-sm border border-[#E5C98B] border-l-4 border-l-[#92400E] bg-[#FEF9EE] p-4 sm:p-5"
-              >
-                <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#92400E]">
-                  <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Non-Conflation Rule</span>
-                </p>
-                <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-navy">
-                  {nonConflationRules.slice(0, 3).map((rule) => (
-                    <li key={rule} className="flex items-start gap-2">
-                      <span
-                        className="mt-1.5 h-1 w-1 shrink-0 bg-[#92400E]"
-                        aria-hidden="true"
-                      />
-                      <span>{rule}</span>
                     </li>
                   ))}
-                </ul>
-              </aside>
-            </div>
+                </ol>
 
-            <div className="lg:col-span-6">
-              <VerificationLabelCard {...verificationSpecimen} />
+                <aside
+                  aria-label="Key non-conflation rule"
+                  className="rounded-sm border border-[#E5C98B] border-l-4 border-l-[#92400E] bg-[#FEF9EE] p-4 sm:p-5"
+                >
+                  <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#92400E]">
+                    <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Non-Conflation Rule</span>
+                  </p>
+                  <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-navy">
+                    {nonConflationRules.slice(0, 3).map((rule) => (
+                      <li key={rule} className="flex items-start gap-2">
+                        <span
+                          className="mt-1.5 h-1 w-1 shrink-0 bg-[#92400E]"
+                          aria-hidden="true"
+                        />
+                        <span>{rule}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              </div>
+
+              <div className="lg:col-span-6">
+                <VerificationLabelCard {...verificationSpecimen} />
+              </div>
             </div>
-          </div>
           </MotionReveal>
         </div>
       </section>
@@ -651,76 +551,76 @@ export default function HomePage() {
           />
 
           <MotionReveal delayMs={60}>
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="flex flex-col justify-between rounded-sm border border-border-strong bg-warm-white p-6 sm:p-8 lg:col-span-7">
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-hover">
-                  Buyer-Paid Service Model
-                </p>
-                <h3 className="mt-2 font-heading text-xl font-semibold text-navy">
-                  No Hidden Commissions. No Fake Fixed Rates.
-                </h3>
+            <div className="mt-10 grid grid-cols-1 gap-8 border-y border-border-strong py-8 lg:grid-cols-12">
+              <div className="flex flex-col justify-between lg:col-span-7 lg:pr-6">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-hover">
+                    Buyer-Paid Service Model
+                  </p>
+                  <h3 className="mt-2 font-heading text-xl font-semibold text-navy">
+                    No Hidden Commissions. No Fake Fixed Rates.
+                  </h3>
 
-                <blockquote className="mt-5 border-l-2 border-l-teal pl-4 text-sm leading-relaxed font-medium text-navy sm:text-[15px]">
-                  {siteConfig.noHiddenCommissionStatement}
-                </blockquote>
+                  <blockquote className="mt-5 border-l-2 border-l-teal pl-4 text-sm leading-relaxed font-medium text-navy sm:text-[15px]">
+                    {siteConfig.noHiddenCommissionStatement}
+                  </blockquote>
 
-                <p className="mt-5 text-sm leading-relaxed text-slate">
-                  {siteConfig.pricingStatement}
-                </p>
+                  <p className="mt-5 text-sm leading-relaxed text-slate">
+                    {siteConfig.pricingStatement}
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-muted-slate">
+                  Third-party expenses—such as sample fees, printing dies,
+                  inter-city travel, courier charges, or external accredited lab
+                  testing—are disclosed in advance and incurred only upon written
+                  buyer approval.
+                </div>
               </div>
 
-              <div className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-muted-slate">
-                Third-party expenses—such as sample fees, printing dies,
-                inter-city travel, courier charges, or external accredited lab
-                testing—are disclosed in advance and incurred only upon written
-                buyer approval.
+              <div className="divide-y divide-border border-t border-border lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8">
+                <article className="pb-6 pt-6 lg:pt-0">
+                  <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-slate">
+                    <Lock className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                    <span>Confidentiality &amp; NDA</span>
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate">
+                    The website accepts structured text descriptions only—no
+                    public file upload dropzone. Sensitive drawings, formulations,
+                    or artwork are exchanged after acknowledgement via controlled
+                    channels and under mutual NDA terms where agreed prior to
+                    supplier sharing.
+                  </p>
+                  <Link
+                    href="/legal/confidentiality-and-conflict-policy"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-teal-hover underline-offset-4 hover:text-navy hover:underline"
+                  >
+                    <span>Read confidentiality policy</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </article>
+
+                <article className="pt-6">
+                  <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-slate">
+                    <Scale className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                    <span>Stop-Work &amp; Refund Summary</span>
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate">
+                    We do not promise unconditional full refunds once substantive
+                    work starts. Completed milestone work and pre-approved
+                    third-party costs incurred are non-refundable, while
+                    uncommenced stages are reconciled transparently in writing.
+                  </p>
+                  <Link
+                    href="/legal/refund-and-stop-work-policy"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-teal-hover underline-offset-4 hover:text-navy hover:underline"
+                  >
+                    <span>Read refund &amp; stop-work policy</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </article>
               </div>
             </div>
-
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              <article className="flex-1 rounded-sm border border-border-strong bg-surface p-6">
-                <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-slate">
-                  <Lock className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-                  <span>Confidentiality &amp; NDA</span>
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate">
-                  The website accepts structured text descriptions only—no
-                  public file upload dropzone. Sensitive drawings, formulations,
-                  or artwork are exchanged after acknowledgement via controlled
-                  channels and under mutual NDA terms where agreed prior to
-                  supplier sharing.
-                </p>
-                <Link
-                  href="/legal/confidentiality-and-conflict-policy"
-                  className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-teal-hover underline-offset-4 hover:text-navy hover:underline"
-                >
-                  <span>Read confidentiality policy</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </article>
-
-              <article className="flex-1 rounded-sm border border-border-strong bg-surface p-6">
-                <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-slate">
-                  <Scale className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-                  <span>Stop-Work &amp; Refund Summary</span>
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate">
-                  We do not promise unconditional full refunds once substantive
-                  work starts. Completed milestone work and pre-approved
-                  third-party costs incurred are non-refundable, while
-                  uncommenced stages are reconciled transparently in writing.
-                </p>
-                <Link
-                  href="/legal/refund-and-stop-work-policy"
-                  className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-teal-hover underline-offset-4 hover:text-navy hover:underline"
-                >
-                  <span>Read refund &amp; stop-work policy</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </article>
-            </div>
-          </div>
           </MotionReveal>
 
           <MotionReveal delayMs={100} className="mt-8">
@@ -745,35 +645,28 @@ export default function HomePage() {
               />
             </div>
 
-          <MotionReveal delayMs={60} className="lg:col-span-7">
-            <ol className="divide-y divide-border overflow-hidden rounded-sm border border-border-strong bg-surface">
-              {disqualificationPoints.map((item) => (
-                <li
-                  key={item.index}
-                  className="flex items-start gap-4 px-5 py-4 sm:px-6 sm:py-5"
-                >
-                  <div className="flex shrink-0 items-center gap-2 pt-0.5">
-                    <span className="font-mono text-xs font-semibold text-muted-slate">
+            <MotionReveal delayMs={60} className="lg:col-span-7">
+              <ol className="divide-y divide-border border-y border-border-strong bg-surface">
+                {disqualificationPoints.map((item) => (
+                  <li
+                    key={item.index}
+                    className="flex items-start gap-4 px-5 py-4 sm:px-6 sm:py-5"
+                  >
+                    <span className="pt-0.5 font-mono text-xs font-semibold text-muted-slate">
                       {item.index}
                     </span>
-                    <Ban
-                      className="h-4 w-4 text-muted-slate"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-heading text-sm font-semibold text-navy sm:text-[15px]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate sm:text-sm">
-                      {item.detail}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </MotionReveal>
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-sm font-semibold text-navy sm:text-[15px]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate sm:text-sm">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </MotionReveal>
           </div>
         </div>
       </section>
@@ -802,21 +695,26 @@ export default function HomePage() {
             </div>
 
             <MotionReveal delayMs={60} className="lg:col-span-7">
-              <div className="grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2">
+              <dl className="divide-y divide-border border-y border-border-strong">
                 {currentStageFacts.map((fact) => (
-                  <div key={fact.label} className="bg-warm-white p-5 sm:p-6">
-                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-hover">
+                  <div
+                    key={fact.label}
+                    className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-6"
+                  >
+                    <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-hover sm:col-span-4 sm:pt-1">
                       {fact.label}
-                    </p>
-                    <h3 className="mt-2 font-heading text-base font-semibold text-navy">
-                      {fact.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate sm:text-[13px]">
-                      {fact.detail}
-                    </p>
+                    </dt>
+                    <dd className="sm:col-span-8">
+                      <h3 className="font-heading text-base font-semibold text-navy">
+                        {fact.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate sm:text-[13px]">
+                        {fact.detail}
+                      </p>
+                    </dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </MotionReveal>
           </div>
         </div>
@@ -844,7 +742,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 divide-y divide-border overflow-hidden rounded-sm border border-border-strong bg-surface">
+          <div className="mt-10 divide-y divide-border border-y border-border-strong bg-surface">
             {curatedFaqs.map((faq) => (
               <details key={faq.id} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-warm-white sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
@@ -874,9 +772,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-slate-300">
-                <ClipboardCheck className="h-4 w-4 text-teal" aria-hidden="true" />
-                <span>Start a Sourcing Enquiry</span>
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-slate-300">
+                Start a Sourcing Enquiry
               </p>
               <h2 className="mt-3 font-heading text-2xl font-semibold leading-[1.2] tracking-tight text-warm-white sm:text-3xl">
                 Submit a Structured Sourcing Brief for India
@@ -895,10 +792,13 @@ export default function HomePage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-teal px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-teal-hover"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-teal px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-teal-hover"
               >
                 <span>Submit a Sourcing Brief</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
               <div className="flex items-center justify-center gap-4 text-xs text-slate-300 sm:flex-col sm:items-start sm:gap-1.5 sm:pl-2">
                 <Link

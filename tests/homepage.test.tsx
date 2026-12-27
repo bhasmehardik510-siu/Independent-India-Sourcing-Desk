@@ -331,7 +331,7 @@ describe("Homepage (Sections B–M)", () => {
     ).toHaveAttribute("href", "/contact");
   });
 
-  it("renders editorial industrial photography and visual 3-step summary with descriptive alt text", () => {
+  it("renders editorial industrial photography with descriptive alt text and clean caption", () => {
     const { container } = render(<HomePage />);
 
     const hero = container.querySelector("#hero") as HTMLElement;
@@ -340,9 +340,9 @@ describe("Homepage (Sections B–M)", () => {
     );
     expect(heroImg).toBeInTheDocument();
     expect(heroImg.getAttribute("src")).toContain("hero-manufacturing.jpg");
-    expect(within(hero).getByText("Find & check Indian factories")).toBeInTheDocument();
-    expect(within(hero).getByText("Compare normalized quotes")).toBeInTheDocument();
-    expect(within(hero).getByText("You contract & pay direct")).toBeInTheDocument();
+    expect(
+      within(hero).getByText(/Direct factory search, structured verification checks/i)
+    ).toBeInTheDocument();
 
     const whatWeDo = container.querySelector("#what-we-do") as HTMLElement;
     const packagingImg = within(whatWeDo).getByAltText(
