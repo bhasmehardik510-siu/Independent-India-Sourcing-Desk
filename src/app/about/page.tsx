@@ -49,7 +49,7 @@ const operatingPrinciples = [
     index: "04",
     title: "Plain limits on capability",
     detail:
-      "When specialized inspection, food-safety, chemical, or structural testing is required, we coordinate external accredited third parties rather than claiming in-house authority we do not hold.",
+      "When specialized inspection, food-safety, chemical, or structural testing is required, we will arrange external accredited third parties rather than claiming in-house authority we do not hold.",
     icon: UserCheck,
   },
 ];
@@ -248,13 +248,12 @@ export default function AboutPage() {
 
             <div className="space-y-4 rounded-sm border border-border-strong bg-warm-white p-6 sm:p-7 lg:col-span-7">
               <p className="text-sm leading-relaxed text-navy sm:text-[15px]">
-                {siteConfig.brandName} is a founder-led, early-stage sourcing
-                business operating out of Nagpur, Maharashtra, India. The
-                founder is a second-year university student building this
-                procurement desk with a disciplined, documentation-first
-                approach—focusing on structured research, transparent supplier
-                screening, clear communication, and direct client
-                accountability.
+                {siteConfig.brandName} is a founder-led, early-stage sole
+                proprietorship operating out of Nagpur, Maharashtra, India. The
+                founder is a second-year university student running this
+                procurement desk on focused weekly hours—leading with supplier
+                discovery, identity checks, and normalized quotation
+                comparison with clear documentation and direct accountability.
               </p>
               <p className="text-sm leading-relaxed text-slate sm:text-[15px]">
                 We do not claim decades of corporate employment, a large
@@ -262,9 +261,9 @@ export default function AboutPage() {
                 client case studies that do not exist. Where an engagement
                 requires specialized engineering audits, accredited product
                 testing, phytosanitary checks, customs clearance, or legal
-                compliance review, we state that boundary upfront and coordinate
-                independent accredited laboratories or licensed external
-                professionals at pre-approved buyer cost.
+                compliance review, we state that boundary upfront and, when
+                required, will arrange independent accredited laboratories or
+                licensed external professionals at pre-approved buyer cost.
               </p>
               <p className="border-t border-border pt-4 font-mono text-[11px] leading-relaxed text-muted-slate">
                 Base: {siteConfig.location} · Track 01 (Buyer-Side Sourcing)

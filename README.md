@@ -12,12 +12,14 @@ Next.js App Router website for a buyer-side sourcing and procurement representat
 Copy `.env.example` to `.env.local` and configure only verified values:
 
 - `NEXT_PUBLIC_BRAND_NAME` — Public agency brand name (defaults to `"Independent India Sourcing Desk"`).
-- `NEXT_PUBLIC_LEGAL_NAME` — Legal entity name shown in disclosures and legal pages.
-- `NEXT_PUBLIC_REGISTRATION_INFO` — Registration identifiers once finalized.
-- `NEXT_PUBLIC_CONTACT_EMAIL` — Public contact email display string.
-- `NEXT_PUBLIC_CONTACT_PHONE` — Public contact phone display string.
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` — Optional SMTP transport for enquiry notifications (submissions also persist locally to `data/enquiries.jsonl`).
-- `ENQUIRY_WEBHOOK_URL` — Optional webhook endpoint for forwarding enquiry payloads.
+- `NEXT_PUBLIC_LEGAL_NAME` — Sole proprietorship / entity name shown in disclosures and legal pages.
+- `NEXT_PUBLIC_REGISTRATION_INFO` — Trade/tax registration identifiers once issued.
+- `NEXT_PUBLIC_CONTACT_EMAIL` — Public contact email display string (set before launch so buyers always have a fallback email).
+- `NEXT_PUBLIC_CONTACT_PHONE` — Public contact phone display string (set before launch).
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` — SMTP transport for durable enquiry email delivery.
+- `ENQUIRY_WEBHOOK_URL` — Durable webhook endpoint for forwarding enquiry payloads (counts as successful delivery if SMTP is not configured).
+
+> **Serverless Hosting Warning:** `data/enquiries.jsonl` is local dev/single-server scratch logging only and **does not** persist reliably on serverless platforms (such as Vercel). Always configure `SMTP_*` and/or `ENQUIRY_WEBHOOK_URL` backed by a durable inbox or database, and send yourself a test enquiry before accepting live buyer submissions.
 
 ## Development & Verification
 

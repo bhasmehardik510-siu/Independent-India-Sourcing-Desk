@@ -17,10 +17,10 @@ describe("Central Site Configuration (src/config/site.ts)", () => {
   it("provides honest, non-fabricated identity and operational defaults", () => {
     expect(siteConfig.brandName).toBe("Independent India Sourcing Desk");
     expect(siteConfig.legalName).toBe(
-      "Entity registration details to be published upon formal incorporation"
+      "Sole proprietorship operating from Nagpur, Maharashtra (registration details to be published once finalized)"
     );
     expect(siteConfig.registrationNotice).toBe(
-      "Registration identifiers will be added here once finalized"
+      "Operating as a sole proprietorship; trade and tax identifiers will be added here once issued"
     );
     expect(siteConfig.contactEmailDisplay).toBe(
       "Enquiries handled via the Sourcing Brief form"

@@ -42,9 +42,12 @@ export default function KnowledgeCentrePage() {
             />
             <p>
               All guides are published for general B2B procurement education.
-              They cite official public portals and standards references and do
-              not constitute legal, tax, customs, accounting, or regulatory
-              compliance advice.
+              Statutory rules—including GST/HSN classifications, FSSAI licensing
+              rules, BIS standards, and customs requirements—change over time
+              and depend on your exact product and destination. Verify every
+              legal, tax, and food-safety rule directly against the linked
+              official government/standards portals or qualified professionals
+              before relying on them.
             </p>
           </div>
         </div>

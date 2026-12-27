@@ -30,7 +30,7 @@ export const knowledgeCategories: string[] = [
 ];
 
 const STANDARD_INFORMATIONAL_DISCLAIMER =
-  "Informational guide only: this article reflects practical B2B procurement methodology and does not constitute legal, tax, customs, accounting, or regulatory compliance counsel. Buyers should confirm statutory requirements with qualified legal, customs, or accredited technical specialists for their specific transaction and destination market.";
+  "Informational guide only: this article outlines general B2B procurement concepts and does not constitute legal, tax, GST, customs, food-safety, or regulatory compliance counsel. Statutory rules, GST/HSN rates, FSSAI licensing rules, BIS mandates, and standards editions change over time—verify every legal, tax, and food rule directly against the linked official government/standards sources or with qualified professionals before relying on them in a transaction.";
 
 export const knowledgeArticles: KnowledgeArticle[] = [
   {
@@ -529,7 +529,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         url: "https://nabl-india.org/",
       },
       {
-        label: "ISO 19011 — Guidelines for Auditing Management Systems",
+        label: "ISO 19011 — Guidelines for Auditing Management Systems (verify latest edition on iso.org)",
         publisher: "International Organization for Standardization (ISO)",
         url: "https://www.iso.org/standard/70017.html",
       },

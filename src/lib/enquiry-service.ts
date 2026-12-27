@@ -66,6 +66,7 @@ export type EnquiryResult =
       status: 200;
       referenceId: string;
       acknowledgedWithin: "2 working days";
+      deliveryChannel?: "smtp" | "webhook" | "smtp+webhook";
       message: string;
     }
   | {
@@ -311,6 +312,11 @@ export async function processEnquiry(
     payload: sanitized,
   };
 
+  /**
+   * Ephemeral local scratch log for single-server / local development only.
+   * Serverless platforms (e.g., Vercel) do not persist local disk writes across
+   * invocations, so this file must never be treated as a durable backup.
+   */
   try {
     await writeRecord(record);
   } catch (err) {
@@ -322,10 +328,12 @@ export async function processEnquiry(
     });
   }
 
+  let webhookDelivered = false;
   const webhookUrl = env.ENQUIRY_WEBHOOK_URL?.trim();
   if (webhookUrl) {
     try {
       await postWebhook(webhookUrl, record);
+      webhookDelivered = true;
     } catch (err) {
       const meta = extractErrorMeta(err);
       logger.warn("enquiry_webhook_failed", {
@@ -341,14 +349,30 @@ export async function processEnquiry(
   });
 
   if (missingEnvVars.length > 0) {
+    if (webhookDelivered) {
+      return {
+        ok: true,
+        status: 200,
+        referenceId,
+        acknowledgedWithin: "2 working days",
+        deliveryChannel: "webhook",
+        message:
+          "Your sourcing brief has been submitted. We aim to acknowledge sourcing enquiries within two working days.",
+      };
+    }
+
+    const fallbackEmail = env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+    const message = fallbackEmail
+      ? `Your sourcing brief could not be dispatched automatically because outbound SMTP/webhook routing is not configured on this server. Please email your reference ID (${referenceId}) to ${fallbackEmail}.`
+      : "Outbound enquiry delivery (SMTP or webhook) is not configured on this deployment yet, and no fallback contact email is set. Configure SMTP_* or ENQUIRY_WEBHOOK_URL (and NEXT_PUBLIC_CONTACT_EMAIL) in environment variables before accepting live buyer briefs.";
+
     return {
       ok: false,
       status: 503,
       code: "SMTP_NOT_CONFIGURED",
       missingEnvVars: [...missingEnvVars],
       referenceId,
-      message:
-        "Your sourcing brief could not be dispatched by email because outbound SMTP transport is not configured on this server. Please share your reference ID with the sourcing desk directly.",
+      message,
     };
   }
 
@@ -398,6 +422,7 @@ export async function processEnquiry(
     status: 200,
     referenceId,
     acknowledgedWithin: "2 working days",
+    deliveryChannel: webhookDelivered ? "smtp+webhook" : "smtp",
     message:
       "Your sourcing brief has been submitted. We aim to acknowledge sourcing enquiries within two working days.",
   };

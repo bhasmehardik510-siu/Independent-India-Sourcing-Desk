@@ -268,6 +268,36 @@ describe("Enquiry Service (src/lib/enquiry-service.ts)", () => {
       code: "SMTP_NOT_CONFIGURED",
       missingEnvVars: ["SMTP_USER", "SMTP_PASS"],
       referenceId: expect.stringMatching(/^ENQ-20261227-[A-Z0-9]{4}$/),
+      message: expect.stringContaining("not configured"),
+    });
+  });
+
+  it("returns 200 OK via webhook delivery when SMTP is unconfigured but ENQUIRY_WEBHOOK_URL succeeds", async () => {
+    const written: EnquiryRecord[] = [];
+    const sendMail = vi.fn();
+    const postWebhook = vi.fn().mockResolvedValue(undefined);
+    const parsed = enquiryPayloadSchema.parse(createValidNationalPayload());
+
+    const result = await processEnquiry(parsed, {
+      now: () => new Date("2026-12-27T09:45:00Z"),
+      writeRecord: async (record) => {
+        written.push(record);
+      },
+      sendMail,
+      postWebhook,
+      env: {
+        ENQUIRY_WEBHOOK_URL: "https://hooks.example.com/enquiry",
+      },
+    });
+
+    expect(postWebhook).toHaveBeenCalledTimes(1);
+    expect(sendMail).not.toHaveBeenCalled();
+    expect(result).toEqual({
+      ok: true,
+      status: 200,
+      referenceId: expect.stringMatching(/^ENQ-20261227-[A-Z0-9]{4}$/),
+      acknowledgedWithin: "2 working days",
+      deliveryChannel: "webhook",
       message: expect.any(String),
     });
   });
@@ -307,6 +337,7 @@ describe("Enquiry Service (src/lib/enquiry-service.ts)", () => {
       status: 200,
       referenceId: expect.stringMatching(/^ENQ-20261227-[A-Z0-9]{4}$/),
       acknowledgedWithin: "2 working days",
+      deliveryChannel: "smtp+webhook",
       message: expect.any(String),
     });
 

@@ -32,7 +32,7 @@ export default function ServicesPage() {
             as="h1"
             eyebrow={`Services Catalogue · ${servicesCatalogue.length} Modules`}
             title="Modular Buyer-Side Sourcing Services"
-            description="Select individual procurement modules or combine them into a structured sourcing engagement. Every service explicitly separates deliverables, exclusions, specialist responsibility, and third-party expense rules."
+            description="We lead with focused supplier search, identity checks, and normalized quote comparison—while downstream qualification, sampling, factory visits, and external inspection coordination are scoped separately when required."
           />
 
           <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -126,7 +126,9 @@ export default function ServicesPage() {
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 self-start rounded-sm border border-border-strong bg-surface px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-muted-slate">
-                  Scoped on Request
+                  {service.tier === "core"
+                    ? "Core Launch Service"
+                    : "Extended · Scoped When Required"}
                 </span>
               </div>
 

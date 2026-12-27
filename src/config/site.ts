@@ -46,11 +46,11 @@ export const siteConfig: SiteConfig = {
   ),
   legalName: readPublicEnv(
     process.env.NEXT_PUBLIC_LEGAL_NAME,
-    "Entity registration details to be published upon formal incorporation"
+    "Sole proprietorship operating from Nagpur, Maharashtra (registration details to be published once finalized)"
   ),
   registrationNotice: readPublicEnv(
     process.env.NEXT_PUBLIC_REGISTRATION_INFO,
-    "Registration identifiers will be added here once finalized"
+    "Operating as a sole proprietorship; trade and tax identifiers will be added here once issued"
   ),
   contactEmailDisplay: readPublicEnv(
     process.env.NEXT_PUBLIC_CONTACT_EMAIL,

@@ -40,6 +40,7 @@ import { workflowStages } from "@/data/workflow";
 const coreFunctions = [
   {
     index: "01",
+    tier: "Core Focus",
     title: "Supplier identification",
     detail:
       "Structured desk research and outreach across Indian manufacturing clusters to surface direct factories.",
@@ -47,6 +48,7 @@ const coreFunctions = [
   },
   {
     index: "02",
+    tier: "Core Focus",
     title: "Supplier screening",
     detail:
       "Public registration checks (such as GSTIN or MCA listings), MOQ fit, and initial responsiveness review.",
@@ -54,6 +56,7 @@ const coreFunctions = [
   },
   {
     index: "03",
+    tier: "Extended",
     title: "Manufacturer qualification",
     detail:
       "Documentary review of stated equipment, capacity, quality records, and explicit unassessed gaps.",
@@ -61,6 +64,7 @@ const coreFunctions = [
   },
   {
     index: "04",
+    tier: "Core Focus",
     title: "RFQ coordination",
     detail:
       "Uniform RFQ packs and a single clarification log so shortlisted bidders quote identical specs.",
@@ -68,6 +72,7 @@ const coreFunctions = [
   },
   {
     index: "05",
+    tier: "Core Focus",
     title: "Quotation comparisons",
     detail:
       "Normalized comparisons exposing unit prices, tooling setup, exclusions, GST, and Incoterm gaps.",
@@ -75,6 +80,7 @@ const coreFunctions = [
   },
   {
     index: "06",
+    tier: "Extended",
     title: "Factory assessments",
     detail:
       "Checklist-based on-site facility observations distinguishing visible facts from unverified claims.",
@@ -82,6 +88,7 @@ const coreFunctions = [
   },
   {
     index: "07",
+    tier: "Extended",
     title: "Sample coordination",
     detail:
       "Version-controlled sample tracking, dispatch references, and consolidated buyer revision logs.",
@@ -89,6 +96,7 @@ const coreFunctions = [
   },
   {
     index: "08",
+    tier: "Extended",
     title: "Production follow-up",
     detail:
       "Post-PO milestone tracking, progress evidence logs, and specification change documentation.",
@@ -173,16 +181,16 @@ const currentStageFacts = [
       "Coordinating domestic INR and cross-border sourcing enquiries from our Nagpur operating base across relevant Indian industrial clusters.",
   },
   {
-    label: "Supplier Network",
-    title: "Developing Specialized Focus",
+    label: "Focused Launch Scope",
+    title: "Starting One Category at a Time",
     detail:
-      "Actively building a documented supplier network starting with Printing & Packaging and Food & Agriculture before expanding further.",
+      "Starting with Printing & Packaging and Food & Agriculture, establishing initial supplier evaluation records carefully before expanding further.",
   },
   {
-    label: "Specialist Depth",
-    title: "Independent Accredited Partners",
+    label: "External Testing",
+    title: "Independent Specialists When Required",
     detail:
-      "Engages external accredited inspection agencies and NABL / ISO-17025 laboratories whenever technical inspections or lab testing are required.",
+      "When required, we will arrange external accredited inspection agencies or NABL / ISO-17025 laboratories under separate buyer-approved appointments.",
   },
 ];
 
@@ -332,7 +340,7 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Core Capabilities"
               title="What We Do"
-              description="Eight core buyer-side functions delivered under written scope—separating factual desk checks, commercial coordination, and external accredited testing."
+              description="We lead with focused supplier search, identity & capability checks, and normalized quote comparison—with downstream sample, factory visit, and external inspection coordination arranged separately when required."
             />
             <Link
               href="/services"
@@ -353,9 +361,9 @@ export default function HomePage() {
                   key={fn.index}
                   className="flex flex-col bg-surface p-5 sm:p-6"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-medium text-muted-slate">
-                      {fn.index}
+                      {fn.index} · {fn.tier}
                     </span>
                     <Icon
                       className="h-4 w-4 text-teal"

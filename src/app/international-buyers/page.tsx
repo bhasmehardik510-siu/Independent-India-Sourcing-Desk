@@ -121,7 +121,7 @@ const internationalConcerns = [
     index: "06",
     concern: "Quality-documentation availability",
     response:
-      "We collect and review supplier-submitted certificates and process records while coordinating external NABL / ISO-17025 accredited lab testing whenever chemical, microbiological, or physical testing is required.",
+      "We collect and review supplier-submitted certificates and process records and, when required, will arrange external NABL / ISO-17025 accredited lab testing whenever chemical, microbiological, or physical testing is required.",
   },
   {
     index: "07",

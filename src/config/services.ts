@@ -1,6 +1,7 @@
 export interface ServiceItem {
   id: string;
   number: number;
+  tier: "core" | "extended";
   title: string;
   summary: string;
   includes: string[];
@@ -14,6 +15,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "supplier-discovery",
     number: 1,
+    tier: "core",
     title: "Supplier Discovery",
     summary:
       "Structured desk research and regional outreach to identify Indian manufacturers and primary converters matching the buyer's product specification and volume tier.",
@@ -37,6 +39,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "supplier-screening",
     number: 2,
+    tier: "core",
     title: "Supplier Screening",
     summary:
       "Preliminary verification of business identity, operating location, product relevance, MOQ fit, and initial commercial responsiveness.",
@@ -60,6 +63,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "supplier-qualification",
     number: 3,
+    tier: "extended",
     title: "Supplier Qualification",
     summary:
       "Deeper operational assessment of available supplier documentation, stated machinery/equipment, production capacity, export readiness, and traceable references.",
@@ -82,6 +86,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "rfq-coordination",
     number: 4,
+    tier: "core",
     title: "RFQ Coordination",
     summary:
       "Structuring and issuing standardized Requests for Quotation so every shortlisted supplier prices the exact same specification, packaging, and commercial assumptions.",
@@ -104,6 +109,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "quotation-comparison",
     number: 5,
+    tier: "core",
     title: "Quotation Comparison",
     summary:
       "Normalizing supplier quotes onto an apples-to-apples matrix so hidden exclusions, tooling charges, payment terms, and freight assumptions are visible before selection.",
@@ -125,6 +131,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "sample-coordination",
     number: 6,
+    tier: "extended",
     title: "Sample Coordination",
     summary:
       "Managing pre-production sample requests, specification tags, dispatch tracking, version logs, and structured buyer feedback records.",
@@ -147,6 +154,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "factory-visit-coordination",
     number: 7,
+    tier: "extended",
     title: "Factory Visit Coordination",
     summary:
       "Conducting or coordinating structured on-site factory visits to record factual facility, machinery, housekeeping, and process observations within an agreed checklist.",
@@ -169,9 +177,10 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "independent-inspection-coordination",
     number: 8,
+    tier: "extended",
     title: "Independent Inspection Coordination",
     summary:
-      "Coordinating external third-party inspection firms or accredited testing laboratories when technical quality inspection, pre-shipment AQL checks, or lab testing is required.",
+      "When required, we will arrange external third-party inspection firms or accredited testing laboratories for technical quality checks, pre-shipment AQL inspections, or laboratory testing.",
     includes: [
       "Scoping inspection criteria (e.g., AQL sampling, dimensional checks, moisture/migratory lab tests) based on buyer requirements.",
       "Obtaining quotes and scheduling appointments with independent accredited inspection agencies or NABL/ISO-17025 laboratories.",
@@ -191,6 +200,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "production-monitoring",
     number: 9,
+    tier: "extended",
     title: "Production Monitoring",
     summary:
       "Structured milestone follow-ups after the buyer places a direct order with the manufacturer, maintaining progress logs and specification change records.",
@@ -213,6 +223,7 @@ export const servicesCatalogue: ServiceItem[] = [
   {
     id: "supplier-performance-tracking",
     number: 10,
+    tier: "extended",
     title: "Supplier Performance Tracking",
     summary:
       "Post-order, evidence-based tracking of supplier schedule adherence, communication clarity, documentation accuracy, and issue resolution for repeat sourcing decisions.",
