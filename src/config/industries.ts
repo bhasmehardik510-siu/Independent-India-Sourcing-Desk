@@ -5,6 +5,10 @@ export interface IndustryCategory {
   name: string;
   status: IndustryStatus;
   summary: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
   scope: string[];
   typicalProducts: string[];
   verificationConsiderations: string[];
@@ -16,6 +20,10 @@ export const industryCategories: IndustryCategory[] = [
     id: "printing-packaging",
     name: "Printing & Packaging",
     status: "active",
+    image: {
+      src: "/images/printing-packaging.jpg",
+      alt: "Precision offset printing rollers next to a pallet of stacked die-cut corrugated cartons inside an Indian packaging plant",
+    },
     summary:
       "Co-active initial focus category covering commercial paperboard, corrugated, flexible, and label converting manufacturers across Indian industrial clusters.",
     scope: [
@@ -41,6 +49,10 @@ export const industryCategories: IndustryCategory[] = [
     id: "food-agriculture",
     name: "Food & Agriculture",
     status: "active",
+    image: {
+      src: "/images/food-agriculture.jpg",
+      alt: "Stainless steel commodity inspection trays holding turmeric, cumin, rice, and pulses beside food-grade kraft bulk sacks",
+    },
     summary:
       "Co-active initial focus category covering bulk agricultural commodities, dehydrated/milled ingredients, and dry packaged food processors subject to strict regulatory boundaries.",
     scope: [

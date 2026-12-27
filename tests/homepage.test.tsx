@@ -330,4 +330,28 @@ describe("Homepage (Sections B–M)", () => {
       within(finalCta).getByRole("link", { name: "Submit a Sourcing Brief" })
     ).toHaveAttribute("href", "/contact");
   });
+
+  it("renders editorial industrial photography and visual 3-step summary with descriptive alt text", () => {
+    const { container } = render(<HomePage />);
+
+    const hero = container.querySelector("#hero") as HTMLElement;
+    const heroImg = within(hero).getByAltText(
+      /Indian packaging manufacturing inspection table/i
+    );
+    expect(heroImg).toBeInTheDocument();
+    expect(heroImg.getAttribute("src")).toContain("hero-manufacturing.jpg");
+    expect(within(hero).getByText("Find & check Indian factories")).toBeInTheDocument();
+    expect(within(hero).getByText("Compare normalized quotes")).toBeInTheDocument();
+    expect(within(hero).getByText("You contract & pay direct")).toBeInTheDocument();
+
+    const whatWeDo = container.querySelector("#what-we-do") as HTMLElement;
+    const packagingImg = within(whatWeDo).getByAltText(
+      /Precision offset printing rollers/i
+    );
+    const agroImg = within(whatWeDo).getByAltText(
+      /Stainless steel commodity inspection trays/i
+    );
+    expect(packagingImg.getAttribute("src")).toContain("printing-packaging.jpg");
+    expect(agroImg.getAttribute("src")).toContain("food-agriculture.jpg");
+  });
 });

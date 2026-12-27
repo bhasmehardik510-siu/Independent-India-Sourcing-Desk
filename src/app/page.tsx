@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Activity,
@@ -23,6 +24,7 @@ import {
 import { AudiencePathways } from "@/components/home/AudiencePathways";
 import { IndependenceComparison } from "@/components/home/IndependenceComparison";
 import { SampleComparisonPreview } from "@/components/home/SampleComparisonPreview";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { PaymentFlowDiagram } from "@/components/ui/PaymentFlowDiagram";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { VerificationLabelCard } from "@/components/ui/VerificationLabelCard";
@@ -148,23 +150,10 @@ const curatedHomeFaqIds = [
   "if-no-suitable-supplier-found",
 ];
 
-const deskMandateFacts = [
-  {
-    label: "Representation",
-    value: "Buyer-side only — never reseller or merchant exporter",
-  },
-  {
-    label: "Commercial Fees",
-    value: "Paid by the buyer; zero undisclosed supplier commissions",
-  },
-  {
-    label: "Product Funds",
-    value: "Paid directly by buyer to the chosen manufacturer",
-  },
-  {
-    label: "Verification",
-    value: "7 distinct statuses — no blanket 'verified' badges",
-  },
+const heroSteps = [
+  { step: "01", label: "Find & check Indian factories" },
+  { step: "02", label: "Compare normalized quotes" },
+  { step: "03", label: "You contract & pay direct" },
 ];
 
 const currentStageFacts = [
@@ -209,15 +198,15 @@ export default function HomePage() {
         aria-label="Hero"
         className="border-b border-border bg-warm-white"
       >
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="animate-hero-enter lg:col-span-6">
               <p className="mb-4 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-teal">
                 <span className="h-px w-5 bg-teal" aria-hidden="true" />
-                <span>Independent Buyer-Side Sourcing · Nagpur, India</span>
+                <span>India Sourcing &amp; Procurement · Nagpur</span>
               </p>
 
-              <h1 className="font-heading text-3xl font-semibold leading-[1.12] tracking-tight text-navy sm:text-4xl lg:text-[2.85rem]">
+              <h1 className="font-heading text-3xl font-semibold leading-[1.12] tracking-tight text-navy sm:text-4xl lg:text-[2.75rem]">
                 Find the Right Indian Manufacturers. Make Better Sourcing
                 Decisions.
               </h1>
@@ -228,17 +217,35 @@ export default function HomePage() {
                 India.
               </p>
 
+              <ul
+                aria-label="Primary sourcing focus"
+                className="mt-5 flex flex-wrap gap-2"
+              >
+                <li className="rounded-sm border border-border-strong bg-surface px-3 py-1 font-mono text-[11px] font-medium text-navy">
+                  Printing &amp; Packaging
+                </li>
+                <li className="rounded-sm border border-border-strong bg-surface px-3 py-1 font-mono text-[11px] font-medium text-navy">
+                  Food &amp; Agriculture
+                </li>
+                <li className="rounded-sm border border-teal/40 bg-teal/5 px-3 py-1 font-mono text-[11px] font-medium text-teal-hover">
+                  Direct Factory Buying · No Middleman Mark-Ups
+                </li>
+              </ul>
+
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-teal px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-teal-hover"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-teal px-6 py-3 text-sm font-medium text-white transition-all duration-150 hover:bg-teal-hover"
                 >
                   <span>Submit a Sourcing Brief</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
                 <Link
                   href="/how-we-work"
-                  className="inline-flex min-h-12 items-center justify-center rounded-sm border border-border-strong bg-surface px-6 py-3 text-sm font-medium text-navy transition-colors hover:bg-warm-white"
+                  className="inline-flex min-h-12 items-center justify-center rounded-sm border border-border-strong bg-surface px-6 py-3 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-warm-white"
                 >
                   Explore Our Process
                 </Link>
@@ -246,34 +253,41 @@ export default function HomePage() {
             </div>
 
             <aside
-              aria-label="Desk operating mandate"
-              className="rounded-sm border border-border-strong bg-surface p-5 sm:p-6 lg:col-span-5"
+              aria-label="Sourcing operations overview"
+              className="animate-hero-enter-delay overflow-hidden rounded-sm border border-border-strong bg-surface shadow-sm lg:col-span-6"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-border pb-3.5">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-slate">
-                  Operating Mandate
-                </p>
-                <span className="rounded-sm border border-teal/40 bg-teal/5 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-teal-hover">
-                  Track 01 Active
-                </span>
+              <div className="relative border-b border-border">
+                <Image
+                  src="/images/hero-manufacturing.jpg"
+                  alt="Indian packaging manufacturing inspection table with corrugated cartons, die-cut board sheets, digital calipers, and technical specification checklist"
+                  width={1280}
+                  height={720}
+                  priority
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <div className="bg-navy px-4 py-2.5 text-warm-white sm:px-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-300">
+                    Buyer-Side Factory Discovery, Checks &amp; Quote Comparison
+                  </p>
+                </div>
               </div>
 
-              <dl className="divide-y divide-border text-sm">
-                {deskMandateFacts.map((fact) => (
-                  <div key={fact.label} className="py-3.5 last:pb-0">
-                    <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-slate">
-                      {fact.label}
-                    </dt>
-                    <dd className="mt-1 font-medium leading-snug text-navy">
-                      {fact.value}
-                    </dd>
+              <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {heroSteps.map((item) => (
+                  <div key={item.step} className="p-4">
+                    <p className="font-mono text-[11px] font-semibold text-teal">
+                      {item.step}
+                    </p>
+                    <p className="mt-1 text-xs font-medium leading-snug text-navy">
+                      {item.label}
+                    </p>
                   </div>
                 ))}
-              </dl>
+              </div>
             </aside>
           </div>
 
-          <div className="mt-12 border-t border-border pt-6">
+          <div className="mt-10 border-t border-border pt-6">
             <ul className="grid grid-cols-1 gap-4 text-xs text-slate sm:grid-cols-2 lg:grid-cols-4">
               <li className="flex items-start gap-2.5">
                 <MapPin
@@ -305,8 +319,10 @@ export default function HomePage() {
                   aria-hidden="true"
                 />
                 <span>
-                  <strong className="font-semibold text-navy">Track 01</strong>{" "}
-                  active for Domestic &amp; International buyers
+                  <strong className="font-semibold text-navy">
+                    Domestic &amp; Global
+                  </strong>{" "}
+                  Indian (INR) &amp; overseas buyers
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -353,34 +369,36 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-4">
-            {coreFunctions.map((fn) => {
-              const Icon = fn.icon;
-              return (
-                <div
-                  key={fn.index}
-                  className="flex flex-col bg-surface p-5 sm:p-6"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-medium text-muted-slate">
-                      {fn.index} · {fn.tier}
-                    </span>
-                    <Icon
-                      className="h-4 w-4 text-teal"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
+          <MotionReveal delayMs={40}>
+            <div className="mt-10 grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-4">
+              {coreFunctions.map((fn) => {
+                const Icon = fn.icon;
+                return (
+                  <div
+                    key={fn.index}
+                    className="flex flex-col bg-surface p-5 transition-colors duration-150 hover:bg-warm-white/60 sm:p-6"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-medium text-muted-slate">
+                        {fn.index} · {fn.tier}
+                      </span>
+                      <Icon
+                        className="h-4 w-4 text-teal"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-4 font-heading text-base font-semibold text-navy">
+                      {fn.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate sm:text-[13px]">
+                      {fn.detail}
+                    </p>
                   </div>
-                  <h3 className="mt-4 font-heading text-base font-semibold text-navy">
-                    {fn.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate sm:text-[13px]">
-                    {fn.detail}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </MotionReveal>
 
           <p className="mt-3 text-xs text-muted-slate">
             Additional modules in the{" "}
@@ -411,39 +429,51 @@ export default function HomePage() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {activeIndustries.map((category) => (
-                <article
-                  key={category.id}
-                  className="flex flex-col rounded-sm border border-border-strong bg-surface p-6"
-                >
-                  <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
-                    <h4 className="font-heading text-lg font-semibold text-navy">
-                      {category.name}
-                    </h4>
-                    <span className="shrink-0 rounded-sm border border-teal/40 bg-teal/5 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-teal-hover">
-                      Co-Active
-                    </span>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate">
-                    {category.summary}
-                  </p>
-                  <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-navy">
-                    {category.typicalProducts.slice(0, 3).map((product) => (
-                      <li key={product} className="flex items-start gap-2">
-                        <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-teal"
-                          aria-hidden="true"
+              {activeIndustries.map((category, idx) => (
+                <MotionReveal key={category.id} delayMs={idx * 80} className="flex">
+                  <article className="card-interactive flex w-full flex-col overflow-hidden rounded-sm border border-border-strong bg-surface">
+                    {category.image && (
+                      <div className="border-b border-border bg-warm-white">
+                        <Image
+                          src={category.image.src}
+                          alt={category.image.alt}
+                          width={1280}
+                          height={720}
+                          className="aspect-[16/9] w-full object-cover"
                         />
-                        <span>{product}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {category.notes && (
-                    <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-slate">
-                      {category.notes}
-                    </p>
-                  )}
-                </article>
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
+                        <h4 className="font-heading text-lg font-semibold text-navy">
+                          {category.name}
+                        </h4>
+                        <span className="shrink-0 rounded-sm border border-teal/40 bg-teal/5 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-teal-hover">
+                          Co-Active
+                        </span>
+                      </div>
+                      <p className="mt-4 text-sm leading-relaxed text-slate">
+                        {category.summary}
+                      </p>
+                      <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-navy">
+                        {category.typicalProducts.slice(0, 3).map((product) => (
+                          <li key={product} className="flex items-start gap-2">
+                            <span
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-teal"
+                              aria-hidden="true"
+                            />
+                            <span>{product}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {category.notes && (
+                        <p className="mt-auto border-t border-border pt-3 text-xs leading-relaxed text-muted-slate">
+                          {category.notes}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                </MotionReveal>
               ))}
             </div>
 
@@ -483,42 +513,46 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ol className="mt-10 grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-5">
-            {workflowStages.map((stage) => (
-              <li
-                key={stage.id}
-                className="flex flex-col bg-warm-white p-5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-teal">
-                    {String(stage.stageNumber).padStart(2, "0")}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-slate">
-                    Stage {stage.stageNumber}/10
-                  </span>
-                </div>
+          <MotionReveal delayMs={60}>
+            <ol className="mt-10 grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-5">
+              {workflowStages.map((stage) => (
+                <li
+                  key={stage.id}
+                  className="flex flex-col gap-4 bg-warm-white p-5 transition-colors duration-150 hover:bg-surface"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-teal">
+                        {String(stage.stageNumber).padStart(2, "0")}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-slate">
+                        Stage {stage.stageNumber}/10
+                      </span>
+                    </div>
 
-                <h3 className="mt-3 font-heading text-sm font-semibold leading-snug text-navy">
-                  {stage.title}
-                </h3>
+                    <h3 className="mt-3 font-heading text-sm font-semibold leading-snug text-navy">
+                      {stage.title}
+                    </h3>
+                  </div>
 
-                <div className="mt-auto border-t border-border pt-3">
-                  <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate">
-                    <ShieldCheck
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <strong className="font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-teal-hover">
-                        Gate:{" "}
-                      </strong>
-                      {stage.approvalGate}
-                    </span>
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                  <div className="mt-auto border-t border-border pt-3">
+                    <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-slate">
+                      <ShieldCheck
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        <strong className="font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-teal-hover">
+                          Gate:{" "}
+                        </strong>
+                        {stage.approvalGate}
+                      </span>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </MotionReveal>
         </div>
       </section>
 
@@ -544,7 +578,8 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          <MotionReveal delayMs={60}>
+            <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-6">
               <ol className="divide-y divide-border overflow-hidden rounded-sm border border-border-strong bg-surface">
                 {verificationStatuses.map((status, idx) => (
@@ -592,6 +627,7 @@ export default function HomePage() {
               <VerificationLabelCard {...verificationSpecimen} />
             </div>
           </div>
+          </MotionReveal>
         </div>
       </section>
 
@@ -614,7 +650,8 @@ export default function HomePage() {
             description="Clear separation between buyer-paid agency service fees and direct manufacturer payments removes hidden mark-ups and conflicted incentives."
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <MotionReveal delayMs={60}>
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="flex flex-col justify-between rounded-sm border border-border-strong bg-warm-white p-6 sm:p-8 lg:col-span-7">
               <div>
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-hover">
@@ -684,10 +721,11 @@ export default function HomePage() {
               </article>
             </div>
           </div>
+          </MotionReveal>
 
-          <div className="mt-8">
+          <MotionReveal delayMs={100} className="mt-8">
             <PaymentFlowDiagram />
-          </div>
+          </MotionReveal>
         </div>
       </section>
 
@@ -707,7 +745,8 @@ export default function HomePage() {
               />
             </div>
 
-            <ol className="divide-y divide-border overflow-hidden rounded-sm border border-border-strong bg-surface lg:col-span-7">
+          <MotionReveal delayMs={60} className="lg:col-span-7">
+            <ol className="divide-y divide-border overflow-hidden rounded-sm border border-border-strong bg-surface">
               {disqualificationPoints.map((item) => (
                 <li
                   key={item.index}
@@ -734,6 +773,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+          </MotionReveal>
           </div>
         </div>
       </section>
@@ -761,21 +801,23 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:col-span-7">
-              {currentStageFacts.map((fact) => (
-                <div key={fact.label} className="bg-warm-white p-5 sm:p-6">
-                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-hover">
-                    {fact.label}
-                  </p>
-                  <h3 className="mt-2 font-heading text-base font-semibold text-navy">
-                    {fact.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate sm:text-[13px]">
-                    {fact.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <MotionReveal delayMs={60} className="lg:col-span-7">
+              <div className="grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2">
+                {currentStageFacts.map((fact) => (
+                  <div key={fact.label} className="bg-warm-white p-5 sm:p-6">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-hover">
+                      {fact.label}
+                    </p>
+                    <h3 className="mt-2 font-heading text-base font-semibold text-navy">
+                      {fact.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate sm:text-[13px]">
+                      {fact.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </MotionReveal>
           </div>
         </div>
       </section>

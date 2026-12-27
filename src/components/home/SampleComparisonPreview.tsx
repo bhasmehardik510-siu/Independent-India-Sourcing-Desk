@@ -7,10 +7,12 @@ import {
   FileText,
 } from "lucide-react";
 import { DataTableWrapper } from "@/components/ui/DataTableWrapper";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
   SAMPLE_WATERMARK,
   sampleComparisonRows,
+  sampleReportsLibrary,
 } from "@/data/sample-reports";
 
 export function SampleComparisonPreview() {
@@ -31,7 +33,7 @@ export function SampleComparisonPreview() {
             href="/sample-reports"
             className="inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-medium text-teal-hover underline-offset-4 transition-colors hover:text-navy hover:underline lg:self-end"
           >
-            <span>Explore all 6 sample reports</span>
+            <span>Explore all {sampleReportsLibrary.length} sample reports</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
@@ -50,7 +52,7 @@ export function SampleComparisonPreview() {
           </p>
         </div>
 
-        <div className="mt-5">
+        <MotionReveal delayMs={60} className="mt-5">
           <DataTableWrapper caption="Normalized supplier comparison specimen — Custom Printed 3-Ply Corrugated E-Flute Mono Cartons">
             <table className="w-full min-w-[1160px] border-collapse text-left text-xs leading-relaxed">
               <thead>
@@ -129,7 +131,7 @@ export function SampleComparisonPreview() {
               </tbody>
             </table>
           </DataTableWrapper>
-        </div>
+        </MotionReveal>
 
         <div className="mt-6 flex flex-col gap-3 rounded-sm border border-border bg-warm-white p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
           <p className="text-xs leading-relaxed text-muted-slate sm:max-w-md">

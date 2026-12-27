@@ -1,5 +1,6 @@
 import { CheckCircle2, MinusCircle } from "lucide-react";
 import { DataTableWrapper } from "@/components/ui/DataTableWrapper";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 interface ComparisonDimension {
@@ -60,7 +61,7 @@ export function IndependenceComparison() {
           description="Online directories help surface raw leads, but they are rarely designed to represent the buyer's decision risk. Here is how both approaches compare across five practical procurement dimensions."
         />
 
-        <div className="mt-10">
+        <MotionReveal delayMs={60} className="mt-10">
           <DataTableWrapper caption="Finding a supplier online vs. appointing a local buyer-side sourcing agency">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm leading-relaxed">
               <thead>
@@ -125,7 +126,7 @@ export function IndependenceComparison() {
               </tbody>
             </table>
           </DataTableWrapper>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );
